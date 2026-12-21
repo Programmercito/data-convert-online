@@ -10,7 +10,8 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://dataconvert.online');
-const socialImageURL = new URL('/favicon.svg', canonicalURL); // Using the cool SVG as OG image
+const socialImageURL = new URL('/og-image.svg', canonicalURL);
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 ---
 
 <!doctype html>
@@ -20,6 +21,11 @@ const socialImageURL = new URL('/favicon.svg', canonicalURL); // Using the cool 
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="preload" as="image" href="/logo.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<meta name="theme-color" content="#020617" />
 		<meta name="generator" content={Astro.generator} />
 
 		<!-- Primary Meta Tags -->
@@ -34,13 +40,17 @@ const socialImageURL = new URL('/favicon.svg', canonicalURL); // Using the cool 
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={socialImageURL} />
+		<meta property="og:image:alt" content="DataConvert Online — private browser-based data converter" />
+		<meta property="og:site_name" content="DataConvert Online" />
+		<meta property="og:locale" content="en_US" />
 
 		<!-- Twitter -->
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={canonicalURL} />
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={socialImageURL} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:url" content={canonicalURL} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImageURL} />
+		<meta name="twitter:image:alt" content="DataConvert Online — private browser-based data converter" />
 
 		<!-- Meta Keywords -->
 		<meta name="keywords" content="data converter, json to yaml, yaml to json, toon format, jsonl converter, xml to json, csv to json, online developer tools, llm token optimization" />
@@ -53,8 +63,12 @@ const socialImageURL = new URL('/favicon.svg', canonicalURL); // Using the cool 
 				"@context": "https://schema.org",
 				"@type": "SoftwareApplication",
 				"name": "DataConvert Online",
+				"url": "https://dataconvert.online/",
 				"operatingSystem": "Any",
 				"applicationCategory": "DeveloperApplication",
+				"applicationSubCategory": "Data conversion tool",
+				"featureList": "JSON, YAML, TOON, XML, CSV, JSONL and TOML conversion",
+				"isAccessibleForFree": true,
 				"description": "Professional tool to convert data between JSON, YAML, TOML, XML, CSV, and TOON formats instantly and privately.",
 				"offers": {
 					"@type": "Offer",
@@ -68,6 +82,31 @@ const socialImageURL = new URL('/favicon.svg', canonicalURL); // Using the cool 
 				}
 			}
 		</script>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"name": "Is my data uploaded?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. Conversion runs locally in your browser, so your input stays on your device."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Which formats are supported?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "DataConvert Online supports JSON, YAML, TOON, XML, CSV, JSONL and TOML."
+						}
+					}
+				]
+			}
+		</script>
+		{plausibleDomain && <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>}
 	</head>
 	<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen">
 		<slot />
@@ -80,5 +119,26 @@ const socialImageURL = new URL('/favicon.svg', canonicalURL); // Using the cool 
 		margin: 0;
 		width: 100%;
 		height: 100%;
+	}
+
+	:global(body),
+	:global(button),
+	:global(input),
+	:global(textarea),
+	:global(select) {
+		font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+	}
+
+	:global(h1),
+	:global(h2),
+	:global(h3),
+	:global(h4) {
+		font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+		letter-spacing: -0.035em;
+	}
+
+	:global(code),
+	:global(pre) {
+		font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 	}
 </style>

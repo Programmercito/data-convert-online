@@ -7,6 +7,16 @@ class FormatConverter extends HTMLElement {
   }
 
   connectedCallback() {
+    this.worker = new Worker(new URL('../workers/converter.worker.js', import.meta.url), { type: 'module' });
+    this.worker.onmessage = ({ data }) => {
+      if (data.id !== this.pendingWorkerRequest) return;
+      if (data.error) {
+        this.showError(data.error);
+      } else {
+        this.output.value = data.result;
+        this.status.textContent = `Converted to ${this.to.value.toUpperCase()} in background`;
+      }
+    };
     this.render();
     this.setupListeners();
   }
@@ -19,14 +29,39 @@ class FormatConverter extends HTMLElement {
 
     this.shadowRoot.innerHTML = `
       <style>
-        :host {
-          display: block;
-          width: 100%;
-        }
-        .container {
-          display: flex;
-          flex-direction: column;
-          gap: 2rem;
+         *, *::before, *::after { box-sizing: border-box; }
+         :host {
+           display: block;
+           width: 100%;
+         }
+         :host([data-theme="light"]) .editor-container {
+           background: #f8fafc;
+           border-color: #cbd5e1;
+         }
+         :host([data-theme="light"]) textarea { color: #0f172a; }
+         :host([data-theme="light"]) textarea::placeholder { color: #94a3b8; }
+         :host([data-theme="light"]) label { color: #475569; }
+         :host([data-theme="light"]) select {
+           color: #0f172a;
+           background-color: #fff;
+           border-color: #cbd5e1;
+         }
+         :host([data-theme="light"]) .copy-btn {
+           color: #475569;
+           background: #e2e8f0;
+           border-color: #cbd5e1;
+         }
+         :host([data-theme="light"]) .file-btn {
+           color: #334155;
+           background: #fff;
+           border-color: #cbd5e1;
+         }
+         :host([data-theme="light"]) .status,
+         :host([data-theme="light"]) .drop-hint { color: #64748b; }
+         .container {
+           display: flex;
+           flex-direction: column;
+           gap: 1.5rem;
         }
         .grid {
           display: grid;
@@ -78,14 +113,15 @@ class FormatConverter extends HTMLElement {
           background-color: rgba(30, 41, 59, 0.8);
           box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
         }
-        .editor-container {
+         .editor-container {
           position: relative;
           border-radius: 1rem;
           overflow: hidden;
           border: 1px solid rgba(255, 255, 255, 0.1);
           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
           background: rgba(15, 23, 42, 0.6);
-          backdrop-filter: blur(10px);
+           backdrop-filter: blur(10px);
+           animation: panel-enter 500ms ease both;
         }
         .editor-container:focus-within {
           border-color: rgba(59, 130, 246, 0.5);
@@ -97,7 +133,7 @@ class FormatConverter extends HTMLElement {
           min-height: 450px;
           padding: 1.25rem;
           border: none;
-          font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+           font-family: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
           font-size: 0.9rem;
           line-height: 1.6;
           resize: vertical;
@@ -111,7 +147,7 @@ class FormatConverter extends HTMLElement {
         textarea::placeholder {
           color: #475569;
         }
-        .error {
+         .error {
           background-color: rgba(239, 68, 68, 0.1);
           border: 1px solid rgba(239, 68, 68, 0.2);
           color: #fca5a5;
@@ -121,8 +157,77 @@ class FormatConverter extends HTMLElement {
           margin-top: 1rem;
           display: none;
           backdrop-filter: blur(4px);
-          animation: slideIn 0.3s ease-out;
-        }
+           animation: slideIn 0.3s ease-out;
+         }
+         .status {
+           min-height: 1.25rem;
+           color: #64748b;
+           font-size: 0.75rem;
+           text-align: center;
+         }
+         .file-actions {
+           display: flex;
+           flex-wrap: wrap;
+           justify-content: center;
+           align-items: center;
+           gap: .75rem;
+           width: 100%;
+           padding-top: .5rem;
+         }
+         .file-btn {
+           display: inline-flex;
+           align-items: center;
+           justify-content: center;
+           min-width: 9.5rem;
+           min-height: 2.75rem;
+           padding: .65rem 1.1rem;
+           background: rgba(51, 65, 85, .55);
+           color: #cbd5e1;
+           border: 1px solid rgba(255,255,255,.1);
+           border-radius: .75rem;
+           box-shadow: none;
+           font-size: .75rem;
+           text-transform: none;
+           letter-spacing: normal;
+           transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+         }
+         .file-btn:hover {
+           background: rgba(71, 85, 105, .8);
+           transform: translateY(-2px);
+           box-shadow: 0 8px 18px rgba(15, 23, 42, .14);
+         }
+         :host([data-theme="light"]) .file-btn:hover { background: #f1f5f9; }
+         .drop-hint {
+           margin: 0;
+           color: #64748b;
+           font-size: .75rem;
+           text-align: center;
+         }
+         .drop-active {
+           border-color: #60a5fa;
+           background: rgba(37, 99, 235, .14);
+           animation: drop-pulse 1.2s ease-in-out infinite;
+         }
+         @keyframes panel-enter {
+           from { opacity: 0; transform: translateY(10px); }
+           to { opacity: 1; transform: translateY(0); }
+         }
+         @keyframes drop-pulse {
+           50% { box-shadow: 0 0 0 5px rgba(96, 165, 250, .14); }
+         }
+         @media (max-width: 600px) {
+           .grid { gap: 1.25rem; }
+           textarea { min-height: 280px; font-size: .82rem; }
+           .file-actions {
+             display: grid;
+             grid-template-columns: 1fr;
+             gap: .6rem;
+           }
+           .file-btn { width: 100%; }
+         }
+         @media (prefers-reduced-motion: reduce) {
+           .error, .editor-container, button, .drop-active { animation: none; transition: none; }
+         }
         @keyframes slideIn {
           from { opacity: 0; transform: translateY(-10px); }
           to { opacity: 1; transform: translateY(0); }
@@ -199,8 +304,8 @@ class FormatConverter extends HTMLElement {
               <label for="from">Input Format</label>
               <select id="from">${options}</select>
             </div>
-            <div class="editor-container">
-              <textarea id="input" spellcheck="false" placeholder="Paste your source data here...">{
+             <div class="editor-container">
+             <textarea id="input" aria-label="Source data" spellcheck="false" placeholder="Paste your source data here...">{
   "project": "Data Convert Online",
   "status": "Ready",
   "features": [
@@ -210,20 +315,27 @@ class FormatConverter extends HTMLElement {
   ],
   "author": "Gemini CLI"
 }</textarea>
-            </div>
-          </div>
+             </div>
+             <p class="drop-hint">Drop a file here or paste text</p>
+           </div>
           <div class="pane">
             <div class="pane-header">
               <label for="to">Output Format</label>
               <select id="to">${options}</select>
             </div>
             <div class="editor-container">
-              <textarea id="output" readonly spellcheck="false" placeholder="The converted output will appear here..."></textarea>
-              <button class="copy-btn" id="copy">Copy</button>
+             <textarea id="output" aria-label="Converted data" readonly spellcheck="false" placeholder="The converted output will appear here..."></textarea>
+             <button class="copy-btn" id="copy" type="button">Copy</button>
             </div>
           </div>
         </div>
         <div id="error" class="error"></div>
+        <div class="file-actions">
+          <button class="file-btn" id="open-file" type="button">Open file</button>
+          <button class="file-btn" id="download" type="button">Download output</button>
+          <input id="file-input" type="file" hidden accept=".json,.yaml,.yml,.xml,.toml,.jsonl,.csv,.toon,text/*" />
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
     `;
     
@@ -238,6 +350,54 @@ class FormatConverter extends HTMLElement {
     const output = this.shadowRoot.getElementById('output');
     const error = this.shadowRoot.getElementById('error');
     const copyBtn = this.shadowRoot.getElementById('copy');
+    const status = this.shadowRoot.getElementById('status');
+    const fileInput = this.shadowRoot.getElementById('file-input');
+    const openFile = this.shadowRoot.getElementById('open-file');
+    const download = this.shadowRoot.getElementById('download');
+    const inputEditor = input.closest('.editor-container');
+    this.input = input;
+    this.output = output;
+    this.from = from;
+    this.to = to;
+    this.status = status;
+
+    const setInput = (value) => {
+      input.value = value;
+      performConversion();
+    };
+
+    const loadFile = (file) => {
+      if (!file) return;
+      const extension = file.name.split('.').pop()?.toLowerCase();
+      const detectedFormat = extension === 'yml' ? 'yaml' : extension;
+      if (converters[detectedFormat]) from.value = detectedFormat;
+      const reader = new FileReader();
+      reader.onload = () => setInput(String(reader.result));
+      reader.onerror = () => this.showError('Unable to read this file.');
+      reader.readAsText(file);
+    };
+
+    openFile.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => loadFile(fileInput.files[0]));
+    ['dragenter', 'dragover'].forEach((eventName) => inputEditor.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      inputEditor.classList.add('drop-active');
+    }));
+    ['dragleave', 'drop'].forEach((eventName) => inputEditor.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      inputEditor.classList.remove('drop-active');
+    }));
+    inputEditor.addEventListener('drop', (event) => loadFile(event.dataTransfer.files[0]));
+    download.addEventListener('click', () => {
+      if (!output.value) return;
+      const blob = new Blob([output.value], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `converted.${to.value === 'yaml' ? 'yml' : to.value}`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    });
 
     const performConversion = () => {
       error.style.display = 'none';
@@ -246,15 +406,27 @@ class FormatConverter extends HTMLElement {
       const source = input.value.trim();
       if (!source) {
         output.value = '';
+        status.textContent = 'Ready for input';
         return;
       }
 
       try {
+        if (source.length > 50000) {
+          this.pendingWorkerRequest = (this.pendingWorkerRequest || 0) + 1;
+          status.textContent = 'Converting large file in background…';
+          this.worker.postMessage({
+            id: this.pendingWorkerRequest,
+            source,
+            from: from.value,
+            to: to.value,
+          });
+          return;
+        }
         const result = convert(source, from.value, to.value);
         output.value = result;
+        status.textContent = `Converted to ${to.value.toUpperCase()}`;
       } catch (err) {
-        error.textContent = err.message;
-        error.style.display = 'block';
+        this.showError(err.message);
       }
     };
     
@@ -264,6 +436,7 @@ class FormatConverter extends HTMLElement {
     to.addEventListener('change', performConversion);
 
     copyBtn.addEventListener('click', () => {
+      if (!output.value) return;
       navigator.clipboard.writeText(output.value);
       const originalText = copyBtn.textContent;
       copyBtn.textContent = 'Copied!';
@@ -274,6 +447,14 @@ class FormatConverter extends HTMLElement {
 
     // Initial conversion
     performConversion();
+  }
+
+  showError(message) {
+    const error = this.shadowRoot?.getElementById('error');
+    if (!error) return;
+    error.textContent = message;
+    error.style.display = 'block';
+    if (this.status) this.status.textContent = 'Conversion failed';
   }
 }
 

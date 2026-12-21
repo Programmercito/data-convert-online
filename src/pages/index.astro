@@ -6,12 +6,30 @@ import FormatConverter from '../components/FormatConverter.astro';
 <Layout>
 	<!-- Hero Section -->
 	<section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-slate-950 px-4 py-12">
+		<nav class="absolute left-0 right-0 top-0 z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-6" aria-label="Main navigation">
+			<a href="/" class="group flex items-center gap-3 text-white transition-opacity hover:opacity-80" aria-label="DataConvert Online home">
+				<span class="brand-mark" aria-hidden="true">
+					<svg viewBox="0 0 48 48" fill="none">
+						<rect width="48" height="48" rx="14" fill="url(#brand-gradient)"/>
+						<path d="M15 20a12 12 0 0 1 21-3l3 4-6 .5 2-4.5a8 8 0 0 0-17 4" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+						<path d="M37 28a12 12 0 0 1-21 3l-3-4 6-.5-2 4.5a8 8 0 0 0 17-4" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+						<circle cx="24" cy="24" r="3" fill="white"/>
+						<defs><linearGradient id="brand-gradient" x1="5" y1="4" x2="43" y2="44"><stop stop-color="#60a5fa"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+					</svg>
+				</span>
+				<span class="text-base font-black tracking-tight">Data<span class="text-blue-300">Convert</span><span class="text-slate-400">.online</span></span>
+			</a>
+			<div class="flex items-center gap-5">
+				<a href="#formats" class="hidden text-sm font-semibold text-slate-400 transition-colors hover:text-white sm:block">Explore formats <span aria-hidden="true">↓</span></a>
+				<button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch to light theme">☼</button>
+			</div>
+		</nav>
 		<!-- Animated Background Orbs -->
-		<div class="absolute top-1/4 -left-20 w-72 h-72 bg-blue-600/30 rounded-full blur-[120px] animate-pulse"></div>
-		<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-pulse" style="animation-delay: 2s;"></div>
+		<div class="hero-orb absolute top-1/4 -left-20 w-72 h-72 bg-blue-600/30 rounded-full blur-[120px]"></div>
+		<div class="hero-orb absolute bottom-1/4 -right-20 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px]" style="animation-delay: 2s;"></div>
 		
 		<div class="relative z-10 text-center max-w-5xl mx-auto">
-			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-4 animate-bounce">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-4 animate-fade-in">
 				<span class="relative flex h-2 w-2">
 					<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
 					<span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
@@ -19,20 +37,20 @@ import FormatConverter from '../components/FormatConverter.astro';
 				Now with TOON support for AI
 			</div>
 			
-			<h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white mb-6 leading-tight">
+			<h1 class="animate-fade-in text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white mb-6 leading-tight">
 				Transform Data <br/>
 				<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400">
 					Without Limits.
 				</span>
 			</h1>
 			
-			<p class="text-lg md:text-xl text-slate-400 mb-8 max-w-2xl mx-auto font-light leading-relaxed">
+			<p class="animate-fade-in text-lg md:text-xl text-slate-400 mb-8 max-w-2xl mx-auto font-light leading-relaxed [animation-delay:120ms]">
 				The ultimate local-first data converter. 
 				<span class="text-slate-200">JSON, YAML, XML, TOON</span> and more, 
 				processed instantly in your browser.
 			</p>
 			
-			<div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+			<div class="animate-fade-in flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 [animation-delay:220ms]">
 				<a 
 					href="#converter" 
 					class="group relative px-10 py-5 bg-white text-slate-950 font-black rounded-2xl transition-all hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(59,130,246,0.5)] uppercase tracking-wider text-sm"
@@ -43,7 +61,7 @@ import FormatConverter from '../components/FormatConverter.astro';
 			</div>
 
 			<!-- Quick Pros Grid (IN THE HERO) -->
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+ 			<div class="animate-fade-in grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto [animation-delay:320ms]">
 				<div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all hover:bg-white/10 text-left">
 					<div class="flex-shrink-0 w-10 h-10 bg-blue-500/20 text-blue-400 rounded-xl flex items-center justify-center border border-blue-500/20">
 						<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -91,9 +109,10 @@ import FormatConverter from '../components/FormatConverter.astro';
 
 	<main class="bg-slate-950">
 		<!-- Converter Section -->
-		<section id="converter" class="max-w-7xl mx-auto px-4 py-24 scroll-mt-20">
+		<section id="converter" class="max-w-7xl mx-auto px-4 py-24 scroll-mt-20" aria-labelledby="converter-title">
 			<div class="text-center mb-16">
-				<h2 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter">Powerful Conversion</h2>
+				<p class="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-blue-400">Private by design</p>
+				<h2 id="converter-title" class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter">Powerful Conversion</h2>
 				<p class="text-slate-400 text-xl max-w-2xl mx-auto font-light">
 					The engine is live. Just paste your data and watch it transform in real-time.
 				</p>
@@ -108,9 +127,9 @@ import FormatConverter from '../components/FormatConverter.astro';
 		</section>
 
 		<!-- Massive Educational Section for SEO & AdSense -->
-		<section class="max-w-5xl mx-auto px-4 py-24 border-t border-white/5">
+		<section id="formats" class="max-w-5xl mx-auto px-4 py-24 border-t border-white/5 scroll-mt-20" aria-labelledby="formats-title">
 			<div class="prose prose-invert max-w-none">
-				<h2 class="text-4xl md:text-5xl font-black text-white mb-12 tracking-tight">Understanding Modern Data Formats</h2>
+				<h2 id="formats-title" class="text-4xl md:text-5xl font-black text-white mb-12 tracking-tight">Understand your data formats</h2>
 				
 				<div class="grid gap-16">
 					<!-- JSON -->
@@ -195,6 +214,20 @@ import FormatConverter from '../components/FormatConverter.astro';
 						Data is rarely used by just one system. You might receive **XML** from an old bank API, but need to process it in a modern **Node.js** app that expects **JSON**. Or perhaps you have a massive **JSON** export that you need to optimize for a **ChatGPT** prompt—in that case, converting to **TOON** could save you thousands of dollars in API credits. Our tool handles these complexities in milliseconds, locally, ensuring your data never touches a server.
 					</p>
 				</div>
+
+				<div class="mt-16 border-t border-white/10 pt-16" aria-labelledby="faq-title">
+					<h2 id="faq-title" class="text-3xl font-black text-white mb-8">Frequently asked questions</h2>
+					<div class="grid gap-6 md:grid-cols-2">
+						<details class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:bg-white/[0.06]">
+							<summary class="cursor-pointer font-bold text-white">Is my data uploaded?</summary>
+							<p class="mt-3 text-sm leading-relaxed text-slate-400">No. Conversion runs locally in your browser, so your input stays on your device.</p>
+						</details>
+						<details class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:bg-white/[0.06]">
+							<summary class="cursor-pointer font-bold text-white">Which formats are supported?</summary>
+							<p class="mt-3 text-sm leading-relaxed text-slate-400">You can convert JSON, YAML, TOON, XML, CSV, JSONL and TOML directly in the tool.</p>
+						</details>
+					</div>
+				</div>
 			</div>
 		</section>
 
@@ -214,8 +247,140 @@ import FormatConverter from '../components/FormatConverter.astro';
 	</main>
 </Layout>
 
+<script>
+	const themeToggle = document.querySelector('#theme-toggle');
+	const converter = document.querySelector('format-converter');
+	// Keep the original dark visual identity as the default after the theme redesign.
+	const savedTheme = localStorage.getItem('theme-v2') || 'dark';
+
+	const applyTheme = (theme) => {
+		document.documentElement.dataset.theme = theme;
+		converter?.setAttribute('data-theme', theme);
+		if (themeToggle) {
+			themeToggle.textContent = theme === 'dark' ? '☼' : '☾';
+			themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+		}
+	};
+
+	applyTheme(savedTheme);
+	themeToggle?.addEventListener('click', () => {
+		const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+		localStorage.setItem('theme-v2', nextTheme);
+		applyTheme(nextTheme);
+	});
+</script>
+
 <style>
 	html {
 		scroll-behavior: smooth;
+	}
+
+	.hero-orb {
+		animation: float 8s ease-in-out infinite;
+	}
+
+	.animate-fade-in {
+		animation: fade-in 700ms ease-out both;
+	}
+
+	@keyframes float {
+		0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+		50% { transform: translate3d(0, -18px, 0) scale(1.04); }
+	}
+
+	@keyframes fade-in {
+		from { opacity: 0; transform: translateY(12px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html { scroll-behavior: auto; }
+		.hero-orb,
+		.animate-fade-in {
+			animation: none;
+		}
+	}
+
+	.brand-mark {
+		display: block;
+		width: 2.5rem;
+		height: 2.5rem;
+		transition: transform 300ms ease;
+	}
+
+	.theme-toggle {
+		display: grid;
+		width: 2.75rem;
+		height: 2.75rem;
+		place-items: center;
+		border: 1px solid rgb(148 163 184 / 0.4);
+		border-radius: 9999px;
+		background: rgb(15 23 42 / 0.72);
+		color: #cbd5e1;
+		font-size: 1.15rem;
+		font-weight: 700;
+		line-height: 1;
+		box-shadow: 0 6px 18px rgb(15 23 42 / 0.18);
+		transition: transform 200ms ease, background 200ms ease;
+	}
+
+	.theme-toggle:hover {
+		transform: rotate(12deg);
+		background: rgb(255 255 255 / 0.12);
+	}
+
+	:global(html[data-theme='light']) .theme-toggle {
+		border-color: #94a3b8;
+		background: #ffffff;
+		color: #334155;
+		box-shadow: 0 6px 18px rgb(71 85 105 / 0.2);
+	}
+
+	:global(html[data-theme='light']) .theme-toggle:hover {
+		background: #e2e8f0;
+	}
+
+	:global(html[data-theme='light']) body {
+		background: #f8fafc;
+		color: #0f172a;
+	}
+
+	:global(html[data-theme='light']) :global(.bg-slate-950) {
+		background-color: #f8fafc !important;
+	}
+
+	:global(html[data-theme='light']) :global(.bg-slate-900\/60),
+	:global(html[data-theme='light']) :global(.bg-slate-950\/40) {
+		background-color: #ffffff !important;
+	}
+
+	:global(html[data-theme='light']) :global(.bg-white\/5) {
+		background-color: rgb(255 255 255 / 0.72) !important;
+	}
+
+	:global(html[data-theme='light']) :global(.text-slate-500),
+	:global(html[data-theme='light']) :global(.text-slate-600) {
+		color: #64748b !important;
+	}
+
+	:global(html[data-theme='light']) :global(.text-white) {
+		color: #0f172a !important;
+	}
+
+	:global(html[data-theme='light']) :global(.text-slate-400) {
+		color: #475569 !important;
+	}
+
+	:global(html[data-theme='light']) :global(.text-slate-300) {
+		color: #334155 !important;
+	}
+
+	:global(html[data-theme='light']) :global(.border-white\/5),
+	:global(html[data-theme='light']) :global(.border-white\/10) {
+		border-color: rgb(15 23 42 / 0.12) !important;
+	}
+
+	.group:hover .brand-mark {
+		transform: rotate(-8deg) scale(1.06);
 	}
 </style>

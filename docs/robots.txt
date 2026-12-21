@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dataconvert.online/sitemap-index.xml
+Sitemap: https://dataconvert.online/sitemap.xml

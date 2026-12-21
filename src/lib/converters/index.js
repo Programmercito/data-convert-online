@@ -1,10 +1,10 @@
-import json from './json';
-import yaml from './yaml';
-import xml from './xml';
-import toml from './toml';
-import jsonl from './jsonl';
-import csv from './csv';
-import toon from './toon';
+import json from './json.js';
+import yaml from './yaml.js';
+import xml from './xml.js';
+import toml from './toml.js';
+import jsonl from './jsonl.js';
+import csv from './csv.js';
+import toon from './toon.js';
 
 export const converters = {
   json,
